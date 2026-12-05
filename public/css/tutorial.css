@@ -1,0 +1,145 @@
+/* ========================================= */
+/* CSS ESPECÍFICO DO TUTORIAL (FORÇADO)      */
+/* ========================================= */
+
+/* Desabilita a rolagem da página inteira, só rola o conteúdo se precisar */
+body {
+    overflow: hidden !important; 
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    background: #0a0f1e !important;
+}
+
+/* Header e Nav menores para sobrar espaço pro tutorial */
+header {
+    padding: 10px 0 !important;
+    margin: 0 !important;
+}
+header h1 { font-size: 24px !important; margin: 0 !important; }
+nav {
+    padding: 5px 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+/* O container principal ocupa todo o resto da tela */
+.tutorial-wrapper {
+    display: flex !important;
+    flex: 1 !important; /* Pega todo o espaço que sobrou */
+    gap: 20px !important;
+    padding: 10px 20px 20px 20px !important;
+    max-width: 100% !important; /* Usa a tela toda */
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* ========================================= */
+/* BARRA LATERAL (MENU DE TEMAS)             */
+/* ========================================= */
+.tutorial-sidebar {
+    width: 320px !important;
+    background: #1a1f2f !important;
+    border-radius: 10px !important;
+    border: 2px solid #2a3040 !important;
+    padding: 15px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    overflow-y: auto !important; /* Permite rolar o menu se tiver muitos itens */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+.tutorial-sidebar h2 {
+    color: gold !important;
+    text-align: center !important;
+    margin: 0 0 10px 0 !important;
+    font-size: 20px !important;
+    border-bottom: 2px solid #333 !important;
+    padding-bottom: 10px !important;
+}
+
+/* BOTÕES DO MENU - AGORA COM CARA DE BOTÃO */
+.menu-item {
+    padding: 15px !important;
+    background: #2a3040 !important; /* Cor de fundo para parecer botão */
+    color: #ddd !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-size: 15px !important;
+    border-left: 5px solid #555 !important;
+    user-select: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+.menu-item:hover {
+    background: #3a4050 !important;
+    border-left-color: #00c3ff !important;
+    transform: translateX(5px) !important;
+    color: white !important;
+}
+
+.menu-item:active {
+    transform: scale(0.98) !important;
+}
+
+.menu-item.active {
+    background: #00c3ff !important;
+    color: #000 !important; /* Texto escuro para ler bem no azul */
+    font-weight: bold !important;
+    border-left: 5px solid gold !important;
+    box-shadow: 0 0 15px rgba(0, 195, 255, 0.4) !important;
+    transform: translateX(5px) !important;
+}
+
+/* ========================================= */
+/* ÁREA CENTRAL DE CONTEÚDO (A IMAGEM)       */
+/* ========================================= */
+.tutorial-content {
+    flex: 1 !important;
+    background: #1a1f2f !important;
+    border-radius: 10px !important;
+    border: 2px solid #2a3040 !important;
+    padding: 20px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important; /* Centraliza a imagem no meio do quadro */
+    overflow: hidden !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+/* Esconde todas as abas por padrão */
+.conteudo-aba {
+    display: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+/* Mostra apenas a aba ativa */
+.conteudo-aba.active {
+    display: flex !important; 
+    animation: fadeIn 0.3s ease-in-out !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* A MÁGICA DA IMAGEM: Ela vai se adaptar ao tamanho da tela */
+.imagem-tutorial {
+    max-width: 100% !important;
+    max-height: calc(100vh - 200px) !important; /* Impede a imagem de vazar da tela */
+    object-fit: contain !important; /* Mantém a proporção da imagem sem distorcer */
+    border-radius: 8px !important;
+    border: 3px solid #444 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important;
+    background-color: #000 !important; /* Fundo preto caso a imagem tenha transparência */
+}

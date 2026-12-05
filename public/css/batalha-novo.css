@@ -1,0 +1,585 @@
+/* ============================================ */
+/* ESTILO NOVO PARA BATALHA - VERSÃO COMPACTA */
+/* ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0f1e;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================ */
+/* BOTÃO DESISTIR - CANTO SUPERIOR DIREITO */
+/* ============================================ */
+
+.botao-desistir {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #c41e3a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.botao-desistir:hover {
+    background: #a01830;
+}
+
+/* ============================================ */
+/* CONTAINER PRINCIPAL DA BATALHA */
+/* ============================================ */
+
+.batalha-container {
+    display: flex;
+    height: 100vh;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* ============================================ */
+/* COLUNA ESQUERDA - BARALHO DE ATAQUES */
+/* ============================================ */
+
+.coluna-ataques {
+    width: 180px;
+    background: #1a1f2f;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    border: 1px solid #2a3040;
+}
+
+.baralho-ataques-titulo {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd700;
+    padding: 5px;
+    background: #0f1422;
+    border-radius: 5px;
+}
+
+.baralho-ataques-cartas {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 5px;
+}
+
+.carta-ataque {
+    background: #2a3040;
+    border-radius: 8px;
+    padding: 8px;
+    border-left: 4px solid #ff4444;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 12px;
+}
+
+.carta-ataque:hover {
+    transform: translateX(-5px);
+    background: #3a4050;
+    border-left-color: #ffaa00;
+}
+
+.carta-ataque.selecionada {
+    border-left-color: #00ff88;
+    background: #3a4050;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.ataque-nome {
+    font-weight: bold;
+    color: white;
+}
+
+.ataque-requisitos {
+    display: flex;
+    gap: 5px;
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+.requisito-atk {
+    background: #c41e3a;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.requisito-mag {
+    background: #4a6fa5;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.requisito-simbolo {
+    background: #4a4a4a;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* ============================================ */
+/* COLUNA CENTRAL - CAMPO DE BATALHA */
+/* ============================================ */
+
+.coluna-campo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* ============================================ */
+/* TOPO - INFORMAÇÕES DO JOGADOR 2 (OPONENTE) */
+/* ============================================ */
+
+.info-jogador {
+    background: #1a1f2f;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #2a3040;
+}
+
+.jogador-nome {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.jogador-pontos {
+    background: #0f1422;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 14px;
+}
+
+.deck-info {
+    display: flex;
+    gap: 15px;
+}
+
+.deck-contador, .cemiterio-contador {
+    text-align: center;
+    font-size: 12px;
+}
+
+.deck-numero, .cemiterio-numero {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00c3ff;
+}
+
+/* ============================================ */
+/* CAMPO DO OPONENTE */
+/* ============================================ */
+
+.campo-oponente {
+    background: #0f1422;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #2a3040;
+}
+
+.banco-oponente {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.slot {
+    width: 90px;
+    height: 130px;
+    background: #1a1f2f;
+    border: 2px solid #2a3040;
+    border-radius: 8px;
+    position: relative;
+    transition: 0.2s;
+}
+
+.slot.ocupado {
+    border-color: #00c3ff;
+}
+
+.slot.ativo {
+    border-color: gold;
+    box-shadow: 0 0 15px gold;
+}
+
+.slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.slot.oponente img {
+    filter: brightness(0.3) sepia(1);
+}
+
+.slot .hp-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #333;
+}
+
+.slot .hp-bar-fill {
+    height: 100%;
+    background: #00ff00;
+}
+
+.slot .hp-text {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.slot .atk-text {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    background: rgba(196, 30, 58, 0.7);
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.slot .mag-text {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: rgba(74, 111, 165, 0.7);
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.ativo-oponente {
+    display: flex;
+    justify-content: center;
+}
+
+/* ============================================ */
+/* CAMPO DO JOGADOR */
+/* ============================================ */
+
+.campo-jogador {
+    background: #0f1422;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #2a3040;
+}
+
+.ativo-jogador {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.banco-jogador {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* ============================================ */
+/* MÃO DO JOGADOR */
+/* ============================================ */
+
+.mao-jogador {
+    background: #1a1f2f;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #2a3040;
+    min-height: 160px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.carta-mao {
+    width: 80px;
+    height: 120px;
+    background: #2a3040;
+    border: 2px solid #3a4050;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.carta-mao:hover {
+    transform: translateY(-10px);
+    border-color: #00c3ff;
+}
+
+.carta-mao.selecionada {
+    border-color: #00ff88;
+    transform: translateY(-10px);
+    box-shadow: 0 0 15px #00ff88;
+}
+
+.carta-mao img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.carta-mao .carta-nome {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    font-size: 10px;
+    text-align: center;
+    padding: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.carta-mao .carta-atributos {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.7);
+    font-size: 9px;
+    padding: 2px;
+}
+
+/* ============================================ */
+/* COLUNA DIREITA - DECK E CEMITÉRIO DO JOGADOR */
+/* ============================================ */
+
+.coluna-direita {
+    width: 180px;
+    background: #1a1f2f;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid #2a3040;
+}
+
+.deck-jogador, .cemiterio-jogador {
+    background: #0f1422;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.deck-titulo, .cemiterio-titulo {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.deck-quantidade, .cemiterio-quantidade {
+    font-size: 36px;
+    font-weight: bold;
+    color: #00c3ff;
+}
+
+.deck-quantidade {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.deck-quantidade:hover {
+    color: #ffaa00;
+}
+
+.cemiterio-miniaturas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.cemiterio-mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.cemiterio-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+/* ============================================ */
+/* BOTÃO PASSAR A VEZ */
+/* ============================================ */
+
+.passar-vez {
+    background: #2a5a2a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: auto;
+}
+
+.passar-vez:hover {
+    background: #3a7a3a;
+}
+
+.passar-vez:disabled {
+    background: #444;
+    cursor: not-allowed;
+}
+
+/* ============================================ */
+/* MODAL PARA ESCOLHA DO MONSTRO BÁSICO (TURNO 0) */
+/* ============================================ */
+
+.modal-turno0 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-conteudo {
+    background: #1a1f2f;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    border: 2px solid gold;
+}
+
+.modal-conteudo h2 {
+    color: gold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-cartas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.modal-carta {
+    width: 100px;
+    height: 150px;
+    background: #2a3040;
+    border: 2px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.modal-carta:hover {
+    transform: scale(1.1);
+    border-color: gold;
+}
+
+.modal-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.modal-carta .carta-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    font-size: 10px;
+    padding: 2px;
+    text-align: center;
+}
+
+/* ============================================ */
+/* INDICADOR DE ATAQUE DISPONÍVEL */
+/* ============================================ */
+
+.slot.atacavel {
+    border-color: #ff4444;
+    animation: pulse 1s infinite;
+    cursor: crosshair;
+}
+
+@keyframes pulse {
+    0% { border-color: #ff4444; }
+    50% { border-color: #ffaa00; }
+    100% { border-color: #ff4444; }
+}
+
+.alvo-possivel {
+    border-color: #ffaa00 !important;
+    box-shadow: 0 0 15px #ffaa00;
+    cursor: crosshair;
+}
+
+#container-ataques {
+    display: none; /* Começa escondido */
+    position: fixed;
+    bottom: 20px;
+    background: rgba(0,0,0,0.9);
+    padding: 15px;
+    border-radius: 10px;
+}

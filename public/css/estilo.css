@@ -1,0 +1,369 @@
+body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif; /* Fonte mais moderna */
+    background: #1e1e1e;
+    color: white;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header */
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(180deg, #1a1f2f 0%, #1e1e1e 100%);
+    border-bottom: 2px solid #2a3040;
+}
+
+header h1 {
+    color: gold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); /* Brilho no título */
+    margin: 0;
+}
+
+/* container */
+.container {
+    flex: 1;
+    width: 95%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botões do Menu Principal */
+.botoes {
+    width: 40%;
+    max-width: 500px;
+    margin: auto;
+    margin-top: 5%;
+    display: grid;
+    gap: 15px;
+    grid-template-rows: repeat(3, 80px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "jogar jogar"
+        "deck cartas"
+        "regras feedback";
+}
+
+.botaoMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    background: #2a3040;
+    border: 2px solid #3a4050;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.botaoMenu:hover {
+    transform: translateY(-3px);
+    border-color: #00c3ff;
+    box-shadow: 0 6px 15px rgba(0, 195, 255, 0.4);
+}
+
+/* Destaque para o botão Jogar */
+#botaoJogar {
+    grid-area: jogar;
+    background: #00c3ff;
+    color: #000;
+    border-color: #00c3ff;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+#botaoJogar:hover {
+    background: #00d9ff;
+    box-shadow: 0 0 20px rgba(0, 195, 255, 0.8);
+}
+
+#botaoDeck { grid-area: deck; }
+#botaoCartas { grid-area: cartas; }
+#botaoRegras { grid-area: regras; }
+#botaoFeedback { grid-area: feedback; }
+
+/* ========================================= */
+/* POP-UP (MODAL) DE FEEDBACK                */
+/* ========================================= */
+
+.modal-overlay {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Fundo escuro */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); /* Desfoca o fundo */
+}
+
+.modal-box {
+    background: #1a1f2f;
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #00c3ff;
+    text-align: center;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0, 195, 255, 0.2);
+    animation: aparecer 0.3s ease-out;
+}
+
+.modal-box h2 {
+    color: gold;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.modal-botoes button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancelar {
+    background: #444;
+    color: white;
+}
+.btn-cancelar:hover {
+    background: #666;
+}
+
+.btn-confirmar {
+    background: #00c3ff;
+    color: black;
+}
+.btn-confirmar:hover {
+    background: #00d9ff;
+    transform: scale(1.05);
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================= */
+/* MANTIDO DO SEU CÓDIGO ORIGINAL            */
+/* ========================================= */
+
+/* voltar */
+.voltar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #444;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+}
+
+/* deck layout */
+.deck-editor {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    height: 100%;
+}
+
+/* colunas */
+.coluna {
+    flex: 1;
+    background: #2b2b2b;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* area scroll */
+.area-cartas {
+    flex: 1;
+    overflow-y: auto;
+    border: 2px solid #444;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+}
+
+/* cartas */
+.carta {
+    width: 170px;
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid #333;
+    margin: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carta p {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 5px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.carta:hover {
+    transform: scale(1.07);
+    border-color: #00c3ff;
+}
+
+/* pesquisa */
+.pesquisa {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 97%;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* ========================= */
+/* BOTÕES DO DECK */
+/* ========================= */
+.botoes-deck {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.botoes-deck button {
+    background: #00c3ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.botoes-deck button:hover {
+    background: #0099cc;
+    transform: scale(1.05);
+}
+
+/* botão padrão */
+.botao {
+    background: #00c3ff;
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+    text-decoration: none;
+}
+
+.botao:hover {
+    background: #0099cc;
+}
+
+/* janela de busca */
+.janela-busca {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #2b2b2b;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #555;
+    z-index: 1000;
+    width: 350px;
+}
+
+.janela-busca h3 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.janela-busca label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.janela-busca input,
+.janela-busca select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 3px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* scroll bonito */
+.area-cartas::-webkit-scrollbar {
+    width: 10px;
+}
+
+.area-cartas::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.area-cartas::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 5px;
+}
+
+/* ===================== */
+/* INPUT NOME DO DECK */
+/* ===================== */
+#nomeDeck {
+    background: #1e1e1e;
+    color: white;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#nomeDeck:focus {
+    outline: none;
+    border-color: #00c3ff;
+}
